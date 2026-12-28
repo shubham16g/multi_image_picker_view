@@ -57,14 +57,17 @@ final controller = MultiImagePickerController(
     }
 );
 ```
-OR
+
+If your picker already returns a `List<ImageFile>`, pass it the number of
+remaining slots (`pickCount`). For example, the
+[`pickImagesUsingImagePicker` helper](example/lib/picker.dart) from the
+example app uses single selection when only one slot remains.
+
 ```dart
 final controller = MultiImagePickerController(
     maxImages: 15,
     images: <ImageFile>[], // array of pre/default selected images
-    picker: (int pickCount, Object? params) async {
-      return await pickConvertedImages(allowMultiple);
-    },
+    picker: (int pickCount, Object? params) => pickImagesUsingImagePicker(pickCount),
 );
 ```
 
